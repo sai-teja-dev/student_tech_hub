@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #f4c542;
+  --color-primary-dark: #e0b030;
+  --color-secondary: #f3f4f6;
+  --color-secondary-dark: #e5e7eb;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-text antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-text font-semibold tracking-tight;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer components {
+  .container-main {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .prose-content {
+    @apply max-w-none text-text leading-relaxed;
+  }
+
+  .prose-content h2 {
+    @apply mt-10 mb-4 text-2xl;
+  }
+
+  .prose-content h3 {
+    @apply mt-8 mb-3 text-xl;
+  }
+
+  .prose-content p {
+    @apply mb-4 text-base text-text-muted;
+  }
+
+  .prose-content ul,
+  .prose-content ol {
+    @apply mb-4 ml-6 list-disc text-text-muted;
+  }
+
+  .prose-content ol {
+    @apply list-decimal;
+  }
+
+  .prose-content li {
+    @apply mb-2;
+  }
+
+  .prose-content strong {
+    @apply font-semibold text-text;
+  }
+
+  .prose-content a {
+    @apply text-text underline decoration-primary decoration-2 underline-offset-2;
+  }
+}
